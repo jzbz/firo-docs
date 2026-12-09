@@ -1,8 +1,8 @@
 {#-
   The site footer. The previous and next links are the theme's own; the
   block under them replaces the theme's copyright line with the site's
-  colophon: the logo and name on the left, links to firo.one and jz.bz on
-  the right. Styled in docs/css/site.css.
+  colophon: the logo and name on the left, links to firo.one, data.firo.one,
+  and jz.bz on the right. Styled in docs/css/site.css.
 -#}
 <footer class="md-footer">
   {% if "navigation.footer" in features %}
@@ -57,6 +57,7 @@
       </div>
       <nav class="firo-colophon__links" aria-label="Elsewhere">
         <a href="https://firo.one/">firo.one{% include ".icons/lucide/external-link.svg" %}</a>
+        <a href="https://data.firo.one/">data.firo.one{% include ".icons/lucide/external-link.svg" %}</a>
         <a href="https://jz.bz/">jz.bz{% include ".icons/lucide/external-link.svg" %}</a>
       </nav>
     </div>
