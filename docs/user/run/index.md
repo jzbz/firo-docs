@@ -97,7 +97,39 @@ sudo -u firo firo-cli -datadir=/var/lib/firo getblockchaininfo
 
 Supported environment overrides include `FIRO_VERSION=v0.14.18.2` (pin a release), `FIRO_SKIP_REINSTALL=1` (skip re-downloading when already on the target version), `FIRO_SKIP_SPACE_CHECK=1` (skip the 40 GB disk preflight), and `GITHUB_TOKEN=...` (avoid GitHub API rate limits).
 
-## Option 2: Manual setup (Linux, macOS, and Windows)
+## Option 2: Docker (`firoorg/firod`)
+
+Firo publishes official `amd64` Docker images at [`firoorg/firod`](https://hub.docker.com/r/firoorg/firod) (built from `Dockerfile` in `firoorg/firo`, running as non-root `firod` with `ENTRYPOINT ["/usr/bin/firod", "-printtoconsole"]` and volume `/home/firod/.firo`).
+
+Save a `docker-compose.yaml` (also downloadable from [firo.one/#docker](https://firo.one/#docker)):
+
+```yaml
+services:
+  firod:
+    image: firoorg/firod:latest
+    container_name: firod
+    restart: unless-stopped
+    read_only: true
+    stop_grace_period: 120s
+    command: ["-listen=1", "-server=1"]
+    ports:
+      - "8168:8168"   # mainnet peer-to-peer
+      # - "127.0.0.1:8888:8888" # mainnet JSON-RPC (loopback only; plain HTTP)
+    volumes:
+      - firo-data:/home/firod/.firo
+
+volumes:
+  firo-data:
+```
+
+Start the container and query it with `firo-cli`:
+
+```bash
+docker compose up -d
+docker exec firod firo-cli getblockchaininfo
+```
+
+## Option 3: Manual setup (Linux, macOS, and Windows)
 
 1. Download the `v0.14.18.2` release archive for your operating system from `https://github.com/firoorg/firo/releases` and [verify its GPG signature and SHA-256 checksum](../security/verify-downloads.md).
 2. Extract or install the binaries (`firod`, `firo-cli`, `firo-tx`, and optionally `firo-qt`). Linux desktop users can also install the GUI from Flathub (`org.firo.firo-qt`).
