@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="firoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c92942"/>
+      <stop offset="1" stop-color="#871425"/>
+    </linearGradient>
+    <radialGradient id="glowCrimson" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b81d34" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#b81d34" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmber" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e07644" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#e07644" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- obsidian background + ambient glows -->
+  <rect width="1200" height="630" fill="#0a0709"/>
+  <circle cx="130" cy="80" r="440" fill="url(#glowCrimson)"/>
+  <circle cx="1110" cy="590" r="450" fill="url(#glowEmber)"/>
+  <rect x="0.5" y="0.5" width="1199" height="629" fill="none" stroke="#ffe8ee" stroke-opacity="0.08"/>
+
+  <!-- right side: two main documentation sections -->
+  <g font-family="Noto Sans, sans-serif">
+    <g transform="translate(752 196)">
+      <rect width="380" height="108" rx="18" fill="#f0566b" fill-opacity="0.11" stroke="#f0566b" stroke-opacity="0.36" stroke-width="1.5"/>
+      <g transform="translate(26 36)" fill="none" stroke="#f0566b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 7v25"/>
+        <path d="M3 30a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 3 4.5h7.5a7.5 7.5 0 0 1 7.5 6 7.5 7.5 0 0 1 7.5-6H33A1.5 1.5 0 0 1 34.5 6v22.5A1.5 1.5 0 0 1 33 30h-9a6 6 0 0 0-6 6 6 6 0 0 0-6-6z" transform="translate(0 -2)"/>
+      </g>
+      <text x="84" y="49" font-weight="700" font-size="25" fill="#f5eff1">User docs</text>
+      <text x="84" y="79" font-size="16" fill="#b4a3a8">Wallets, Spark, nodes, mining</text>
+    </g>
+    <g transform="translate(752 326)">
+      <rect width="380" height="108" rx="18" fill="#fff2f5" fill-opacity="0.03" stroke="#ffe8ee" stroke-opacity="0.12" stroke-width="1.5"/>
+      <g transform="translate(26 36)" fill="none" stroke="#f2a84b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 26l8-8-8-8M10 10l-8 8 8 8M21.5 5l-7 26"/>
+      </g>
+      <text x="84" y="49" font-weight="700" font-size="25" fill="#f5eff1">Developer docs</text>
+      <text x="84" y="79" font-size="16" fill="#b4a3a8">Protocol, RPC, Spark, integration</text>
+    </g>
+  </g>
+
+  <!-- logo + wordmark -->
+  <g transform="translate(80 72)">
+    <g transform="scale(0.18)">
+      <circle cx="256" cy="256" r="244" fill="#ffffff"/>
+      <g fill="url(#firoGrad)">
+        <path d="M153.9,364.3c5.8,0,11-3.1,13.7-8.2l36.5-69.1h-56.2c-8.5,0-15.5-6.9-15.5-15.5v-30.9c0-8.5,6.9-15.5,15.5-15.5h88.9l69.1-131c2.6-5.1,7.9-8.2,13.7-8.2h116.2C390.5,38.2,326.7,8.5,256,8.5C119.3,8.5,8.5,119.3,8.5,256c0,38.8,9,75.6,24.9,108.3H153.9z"/>
+        <path d="M358.1,147.7c-5.8,0-11,3.1-13.7,8.2L307.9,225h56.2c8.5,0,15.5,6.9,15.5,15.5v30.9c0,8.5-6.9,15.5-15.5,15.5h-88.9l-69.1,131c-2.6,5.1-7.9,8.2-13.7,8.2H76.4c45.1,47.7,108.9,77.5,179.6,77.5c136.7,0,247.5-110.8,247.5-247.5c0-38.8-9-75.6-24.9-108.3H358.1z"/>
+      </g>
+    </g>
+    <text x="116" y="38" font-family="Noto Sans Mono, monospace" font-size="17" letter-spacing="4" fill="#f0566b">DOCUMENTATION</text>
+    <text x="115" y="76" font-family="Noto Sans, sans-serif" font-weight="700" font-size="40" fill="#f5eff1">Firo Docs</text>
+  </g>
+
+  <!-- headline -->
+  <text x="82" y="318" font-family="Noto Sans, sans-serif" font-weight="700" font-size="68" fill="#f5eff1">Guides for Firo</text>
+  <text x="82" y="398" font-family="Noto Sans, sans-serif" font-weight="700" font-size="68" fill="#f5eff1">users and builders</text>
+
+  <!-- subtitle -->
+  <text x="84" y="468" font-family="Noto Sans, sans-serif" font-size="25" fill="#b4a3a8">Spark privacy, Spark Names, masternodes and FiroPoW,</text>
+  <text x="84" y="503" font-family="Noto Sans, sans-serif" font-size="25" fill="#b4a3a8">with developer guides grounded in the source code.</text>
+
+  <!-- url chip -->
+  <g transform="translate(84 545)">
+    <rect width="218" height="44" rx="12" fill="#f0566b" fill-opacity="0.12" stroke="#f0566b" stroke-opacity="0.34"/>
+    <circle cx="24" cy="22" r="5" fill="#f0566b"/>
+    <text x="42" y="29" font-family="Noto Sans Mono, monospace" font-size="19" fill="#f0566b">docs.firo.one</text>
+  </g>
+</svg>

@@ -1,0 +1,897 @@
+/* Site-wide styles on top of the Zensical theme. Keeps the same fixed-sidebar
+   layout and readable content grid as dcr-docs, styled with an obsidian-and-crimson
+   Firo palette in dark mode and warm alabaster paper in light mode. Uses Manrope
+   for text, Space Grotesk for headings, and JetBrains Mono for code. */
+
+/* ------------------------------------------------------------ tokens */
+
+:root {
+  --firo-crimson: #9b1c2e;
+  --firo-ruby: #e3495f;
+  --firo-ember: #eb9b4a;
+  --firo-display: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  --firo-sidebar: 12.4rem;
+}
+
+/* The light palette is the base for both schemes, so that a page printed
+   from dark mode comes out dark on white. */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  color-scheme: light;
+  --firo-bg: #f8f5f5;
+  --firo-side-bg: #f3eeee;
+  --firo-solid: #fcfafa;
+  --firo-card: rgba(255, 255, 255, 0.76);
+  --firo-card-2: rgba(255, 255, 255, 0.94);
+  --firo-border: rgba(42, 16, 22, 0.09);
+  --firo-border-2: rgba(42, 16, 22, 0.16);
+  --firo-topbar: rgba(248, 245, 245, 0.84);
+  --firo-text: #1b1114;
+  --firo-text-2: #5c4b50;
+  --firo-text-3: #6e5c62;
+  --firo-text-4: #8d7b81;
+  /* Official Firo crimson is rich and high-contrast on warm alabaster. */
+  --firo-accent: #9b1c2e;
+  /* Semantic accent family, dark enough for a light ground. */
+  --firo-c-crimson: #9b1c2e;
+  --firo-c-ember: #a85c10;
+  --firo-c-jade: #0d7a58;
+  --firo-c-slate: #275ec2;
+  --firo-c-violet: #6949c7;
+  --firo-c-rose: #b8294d;
+  --firo-accent-soft: rgba(155, 28, 46, 0.08);
+  --firo-accent-line: rgba(155, 28, 46, 0.34);
+  --firo-glow-crimson: rgba(155, 28, 46, 0.075);
+  --firo-glow-ember: rgba(212, 118, 66, 0.065);
+}
+
+@media screen {
+  [data-md-color-scheme="slate"] {
+    color-scheme: dark;
+    --firo-bg: #0a0709;
+    --firo-side-bg: #0e0a0c;
+    --firo-solid: #140e11;
+    --firo-card: rgba(255, 242, 245, 0.024);
+    --firo-card-2: rgba(255, 242, 245, 0.046);
+    --firo-border: rgba(255, 232, 238, 0.078);
+    --firo-border-2: rgba(255, 232, 238, 0.13);
+    --firo-topbar: rgba(10, 7, 9, 0.76);
+    --firo-text: #f5eff1;
+    --firo-text-2: #b4a3a8;
+    --firo-text-3: #96848a;
+    --firo-text-4: #6a5b60;
+    /* Luminous ruby-rose accent tuned for high legibility on obsidian. */
+    --firo-accent: #f0566b;
+    --firo-c-crimson: #f0566b;
+    --firo-c-ember: #f2a84b;
+    --firo-c-jade: #42c997;
+    --firo-c-slate: #6da6ff;
+    --firo-c-violet: #b095ff;
+    --firo-c-rose: #ff6b8a;
+    --firo-accent-soft: rgba(240, 86, 107, 0.11);
+    --firo-accent-line: rgba(240, 86, 107, 0.28);
+    --firo-glow-crimson: rgba(178, 30, 52, 0.19);
+    --firo-glow-ember: rgba(224, 118, 68, 0.095);
+    /* What the theme puts on top of the accent, as on a hovered button. */
+    --md-accent-bg-color: #1c080c;
+    --md-accent-bg-color--light: rgba(28, 8, 12, 0.7);
+  }
+}
+
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--firo-bg);
+  --md-default-bg-color--light: var(--firo-solid);
+  --md-default-fg-color: var(--firo-text);
+  --md-default-fg-color--light: var(--firo-text-2);
+  --md-default-fg-color--lighter: var(--firo-text-4);
+  --md-default-fg-color--lightest: var(--firo-border);
+  --md-primary-fg-color: var(--firo-bg);
+  --md-primary-fg-color--light: var(--firo-bg);
+  --md-primary-fg-color--dark: var(--firo-bg);
+  --md-primary-bg-color: var(--firo-text);
+  --md-primary-bg-color--light: var(--firo-text-2);
+  --md-accent-fg-color: var(--firo-accent);
+  --md-accent-fg-color--transparent: var(--firo-accent-soft);
+  --md-typeset-color: var(--firo-text);
+  --md-typeset-a-color: var(--firo-accent);
+  --md-code-bg-color: var(--firo-solid);
+  --md-code-fg-color: var(--firo-text);
+  --md-code-hl-color: var(--firo-accent);
+  --md-code-hl-color--light: var(--firo-accent-soft);
+  --md-code-hl-keyword-color: var(--firo-c-crimson);
+  --md-code-hl-string-color: var(--firo-c-jade);
+  --md-code-hl-number-color: var(--firo-c-ember);
+  --md-code-hl-function-color: var(--firo-c-violet);
+  --md-code-hl-constant-color: var(--firo-c-slate);
+  --md-code-hl-special-color: var(--firo-c-rose);
+  --md-code-hl-comment-color: var(--firo-text-3);
+  --md-typeset-table-color: var(--firo-border);
+  --md-typeset-table-color--light: var(--firo-card);
+  --md-footer-bg-color: transparent;
+  --md-footer-bg-color--dark: transparent;
+}
+
+/* ------------------------------------------------------------ ground */
+
+body {
+  background-color: var(--firo-bg);
+}
+
+/* Subtle crimson and warm ember glows behind the canvas. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 28rem at 12% -6%, var(--firo-glow-crimson), transparent 70%),
+    radial-gradient(44rem 30rem at 92% 62%, var(--firo-glow-ember), transparent 70%);
+}
+
+.md-main,
+.md-container {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------- type */
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-header__title {
+  font-family: var(--firo-display);
+  letter-spacing: -0.015em;
+}
+
+.md-typeset h1 {
+  font-weight: 600;
+  color: var(--firo-text);
+}
+
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 600;
+}
+
+/* The breadcrumb reads as the small label above a page title. */
+.md-path {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.md-path__link,
+.md-path__item:not(:first-child)::before {
+  color: var(--firo-accent);
+}
+
+/* ------------------------------------------------------------- topbar */
+
+.md-header {
+  background-color: var(--firo-topbar);
+  color: var(--firo-text);
+  border-bottom: 1px solid var(--firo-border);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.md-header--shadow {
+  box-shadow: none;
+}
+
+.md-tabs {
+  background: transparent;
+  color: var(--firo-text-2);
+}
+
+.md-search__button {
+  border: 1px solid var(--firo-border);
+  border-radius: 0.55rem;
+  background-color: var(--firo-card-2);
+}
+
+/* ---------------------------------------------------------- the cards */
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  position: relative;
+  border: 1px solid var(--firo-border);
+  border-radius: 0.7rem;
+  background-color: var(--firo-card);
+  transition: border-color 0.16s, background-color 0.16s, transform 0.16s;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ul > li:focus-within,
+.md-typeset .grid > .card:hover {
+  border-color: var(--firo-accent-line);
+  background-color: var(--firo-card-2);
+  box-shadow: none;
+}
+
+/* A card's title is its link: no underline, and the whole card takes
+   the click. Other links in the card stay on top of it. */
+.md-typeset .grid.cards > ul > li a {
+  position: relative;
+  z-index: 1;
+}
+
+.md-typeset .grid.cards > ul > li > p > strong:only-child > a {
+  position: static;
+  font-family: var(--firo-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--firo-text);
+}
+
+.md-typeset .grid.cards > ul > li > p > strong:only-child > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.md-typeset .grid.cards > ul > li:hover > p > strong:only-child > a {
+  color: var(--firo-accent);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  display: none;
+}
+
+.md-typeset .grid.cards > ul > li > p {
+  margin: 0.3rem 0 0;
+  color: var(--firo-text-2);
+}
+
+.md-typeset .grid.cards > ul > li > p:first-child {
+  margin-top: 0;
+}
+
+/* -------------------------------------------------------- admonitions */
+
+.md-typeset .admonition,
+.md-typeset details {
+  --firo-adm: var(--firo-c-slate);
+  border: 1px solid color-mix(in srgb, var(--firo-adm) 24%, transparent);
+  border-radius: 0.6rem;
+  background-color: color-mix(in srgb, var(--firo-adm) 7%, transparent);
+}
+
+.md-typeset :is(.admonition, details):is(.abstract, .info) {
+  --firo-adm: var(--firo-c-slate);
+}
+
+.md-typeset :is(.admonition, details):is(.tip, .success) {
+  --firo-adm: var(--firo-c-jade);
+}
+
+.md-typeset :is(.admonition, details):is(.question, .example) {
+  --firo-adm: var(--firo-c-violet);
+}
+
+.md-typeset :is(.admonition, details).warning {
+  --firo-adm: var(--firo-c-ember);
+}
+
+.md-typeset :is(.admonition, details):is(.danger, .failure, .bug) {
+  --firo-adm: var(--firo-c-crimson);
+}
+
+.md-typeset :is(.admonition, details).quote {
+  --firo-adm: var(--firo-text-3);
+}
+
+.md-typeset :is(.admonition, details)[class] {
+  background-color: color-mix(in srgb, var(--firo-adm) 7%, transparent);
+}
+
+.md-typeset .admonition[class] > .admonition-title::before,
+.md-typeset details[class] > summary::before {
+  background-color: var(--firo-adm);
+}
+
+.md-typeset .admonition[class] > .admonition-title::after,
+.md-typeset details[class] > summary::after {
+  color: var(--firo-adm);
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: var(--firo-display);
+  font-weight: 600;
+}
+
+.md-typeset pre > code,
+.md-typeset .highlighttable {
+  border: 1px solid var(--firo-border);
+  border-radius: 0.6rem;
+}
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--firo-border);
+  border-radius: 0.6rem;
+  background-color: var(--firo-card);
+}
+
+.md-typeset table:not([class]) th {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--firo-text-3);
+}
+
+.md-typeset .md-button {
+  border-radius: 0.55rem;
+}
+
+.md-typeset .md-button--primary {
+  border-color: var(--firo-crimson);
+  background-color: var(--firo-crimson);
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------ sidebar */
+
+.firo-side__top,
+.firo-side__bottom {
+  display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header,
+  .md-container {
+    margin-left: var(--firo-sidebar);
+  }
+
+  /* The sidebar carries the logo, the name and the sections. */
+  .md-header__button.md-logo,
+  .md-header__title,
+  .md-tabs {
+    display: none;
+  }
+
+  /* Search first and wide, then the theme switch and the repository
+     at the right. */
+  .md-search {
+    order: 1;
+    flex: 0 1 22rem;
+    margin-left: 0.8rem;
+  }
+
+  .md-search__button {
+    width: 100%;
+  }
+
+  .md-header__option {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .md-header__source {
+    order: 3;
+    margin-left: 0.6rem;
+  }
+
+  .md-header__option > .md-header__button {
+    width: 1.8rem;
+    height: 1.8rem;
+    margin: 0;
+    padding: 0.35rem;
+    border: 1px solid var(--firo-border);
+    border-radius: 0.55rem;
+    background-color: var(--firo-card-2);
+  }
+
+  .md-header__option > .md-header__button svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .md-sidebar--primary {
+    position: fixed;
+    top: 0 !important;
+    left: 0;
+    z-index: 3;
+    width: var(--firo-sidebar);
+    height: 100vh !important;
+    padding: 0;
+    border-right: 1px solid var(--firo-border);
+    background:
+      radial-gradient(18rem 14rem at 0% 0%, var(--firo-glow-crimson), transparent 70%),
+      var(--firo-side-bg);
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    position: static;
+    height: 100% !important;
+    margin: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    /* Keep a link that takes focus clear of the two pinned blocks. */
+    scroll-padding-top: 12.5rem;
+    scroll-padding-bottom: 10.5rem;
+  }
+
+  .md-sidebar--primary .md-sidebar__inner {
+    min-height: 100%;
+    padding: 0;
+  }
+
+  .md-sidebar--primary .md-nav--primary {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 0.6rem;
+  }
+
+  .md-sidebar--primary .md-nav--primary > .md-nav__title,
+  .md-sidebar--primary .md-nav--primary > .md-nav__source {
+    display: none;
+  }
+
+  .md-sidebar--primary .md-nav--primary > .md-nav__list {
+    flex: 1;
+    padding: 0.2rem 0.2rem 1.2rem;
+  }
+
+  .firo-side__top {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: block;
+    padding: 0.9rem 0 0.7rem;
+    background:
+      radial-gradient(18rem 14rem at -0.6rem 0%, var(--firo-glow-crimson), transparent 70%),
+      var(--firo-side-bg);
+  }
+
+  .firo-side__bottom {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.05rem 0 0.7rem;
+    z-index: 2;
+    background: linear-gradient(to bottom, transparent 0%, var(--firo-side-bg) 0.9rem, var(--firo-side-bg) 100%);
+  }
+}
+
+.firo-side__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.2rem;
+  color: var(--firo-text);
+}
+
+.firo-side__brand img {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+}
+
+.firo-side__brand-text {
+  display: grid;
+  line-height: 1.2;
+}
+
+.firo-side__brand-name {
+  font-family: var(--firo-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.firo-side__brand-sub,
+.firo-side__eyebrow {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--firo-text-3);
+}
+
+.firo-side__eyebrow {
+  margin: 1.1rem 0.3rem 0.4rem;
+}
+
+.firo-side__sections {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.firo-side__link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--firo-text-2);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.firo-side__link svg {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: currentcolor;
+}
+
+.firo-side__link:hover,
+.firo-side__link:focus-visible {
+  color: var(--firo-text);
+  background-color: var(--firo-card-2);
+}
+
+.firo-side__link--active,
+.firo-side__link--active:hover {
+  border-color: var(--firo-accent-line);
+  background-color: var(--firo-accent-soft);
+  color: var(--firo-accent);
+}
+
+.firo-side__card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--firo-border);
+  border-radius: 0.6rem;
+  background-color: var(--firo-card-2);
+  color: var(--firo-text);
+}
+
+.firo-side__card--accent {
+  border-color: var(--firo-accent-line);
+  background-color: var(--firo-accent-soft);
+}
+
+a.firo-side__card:hover,
+a.firo-side__card:focus-visible {
+  border-color: var(--firo-accent);
+}
+
+.firo-side__card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.firo-side__card-title svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--firo-accent);
+}
+
+.firo-side__card-sub {
+  font-size: 0.55rem;
+  line-height: 1.45;
+  color: var(--firo-text-2);
+}
+
+.firo-side__card-sub--mono {
+  font-family: var(--md-code-font-family);
+}
+
+.firo-side__dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background-color: var(--firo-accent);
+  box-shadow: 0 0 0 0.16rem var(--firo-accent-soft);
+}
+
+/* A short window has no room for the pinned blocks: let the cards, and
+   on a very short one the top block too, scroll with the list. */
+@media screen and (min-width: 76.25em) and (max-height: 40em) {
+  .firo-side__bottom {
+    position: static;
+    background: none;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    scroll-padding-bottom: 0;
+  }
+}
+
+@media screen and (min-width: 76.25em) and (max-height: 36em) {
+  .firo-side__top {
+    position: static;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    scroll-padding-top: 0;
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  /* The sidebar took the navigation column out of the page grid; narrow
+     the grid so lines of text keep a readable length. */
+  .md-main__inner.md-grid,
+  .md-header__inner.md-grid,
+  .firo-colophon__inner.md-grid {
+    max-width: 52rem;
+  }
+
+  /* The theme centres this button on the window. */
+  [dir="ltr"] .md-top {
+    margin-left: calc(50% - var(--firo-sidebar) / 2);
+  }
+
+  /* The theme leaves room under the header for the tab bar. */
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: 3.6rem;
+  }
+
+  /* A page that hides the navigation gets the theme's own header back. */
+  body:has(.md-sidebar--primary[hidden]) :is(.md-header, .md-container) {
+    margin-left: 0;
+  }
+
+  body:has(.md-sidebar--primary[hidden]) .md-tabs,
+  body:has(.md-sidebar--primary[hidden]) .md-header__title {
+    display: block;
+  }
+
+  body:has(.md-sidebar--primary[hidden]) .md-header__button.md-logo {
+    display: inline-block;
+  }
+}
+
+.md-top:focus-visible,
+.md-sidebar--secondary .md-sidebar-button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .firo-side__link--active,
+  .md-nav--primary .md-nav__link--active {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* The drawer on narrow screens. */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary,
+  .md-nav--primary,
+  .md-nav--primary .md-nav,
+  .md-nav--primary .md-nav__title {
+    background-color: var(--firo-side-bg);
+  }
+}
+
+/* The pages of the current section. */
+.md-nav--primary .md-nav__link {
+  border-radius: 0.4rem;
+}
+
+.md-nav__item .md-nav__link--active,
+.md-nav__item .md-nav__link--active code {
+  color: var(--firo-accent);
+}
+
+/* ------------------------------------------------------------- footer */
+
+/* The footer: overrides/partials/footer.html. */
+.firo-colophon {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--firo-border);
+  background-color: var(--firo-card);
+}
+
+.firo-colophon__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.6rem;
+  padding: 0 0.8rem;
+}
+
+.firo-colophon__logo {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.firo-colophon__name {
+  margin-left: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: middle;
+  color: var(--md-default-fg-color);
+}
+
+.firo-colophon p {
+  margin: 0.2rem 0 0;
+  font-size: 0.65rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.firo-colophon__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin-left: auto;
+  font-size: 0.65rem;
+}
+
+.firo-colophon__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.firo-colophon__links a:hover,
+.firo-colophon__links a:focus-visible {
+  color: var(--firo-accent);
+  text-decoration: underline;
+}
+
+.firo-colophon__links svg {
+  width: 0.65rem;
+  height: 0.65rem;
+  fill: none;
+  stroke: currentcolor;
+}
+
+/* ---------------------------------------------------------- home page */
+
+.md-typeset .firo-hero {
+  padding: 1.6rem 0 0.4rem;
+}
+
+.md-typeset .firo-hero__eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--firo-accent);
+}
+
+.md-typeset .firo-hero__eyebrow--quiet {
+  margin-top: 1.8rem;
+  color: var(--firo-text-3);
+}
+
+.md-typeset .firo-hero h1 {
+  max-width: 22ch;
+  margin: 0 0 0.8rem;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset .firo-hero__lead {
+  max-width: 35rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--firo-text-2);
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .firo-hero h1 {
+    font-size: 1.6rem;
+  }
+}
+
+.md-typeset .firo-hero__cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.7rem;
+}
+
+.md-typeset .firo-hero__cards > ul > li {
+  padding: 1.1rem;
+}
+
+.md-typeset .firo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.95rem;
+  height: 1.95rem;
+  border: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, currentcolor 10%, transparent);
+}
+
+.md-typeset .firo-icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  max-height: none;
+  fill: none;
+  stroke: currentcolor;
+}
+
+.md-typeset .firo-icon--crimson {
+  color: var(--firo-c-crimson);
+}
+
+.md-typeset .firo-icon--ember {
+  color: var(--firo-c-ember);
+}
+
+.md-typeset .firo-hero__cards > ul > li > p:nth-of-type(2) {
+  margin-top: 0.85rem;
+}
+
+/* A row of links as pills. */
+.md-typeset .firo-chips p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.md-typeset .firo-chips a {
+  padding: 0.3rem 0.72rem;
+  border: 1px solid var(--firo-border);
+  border-radius: 2rem;
+  background-color: var(--firo-card);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--firo-text-2);
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.md-typeset .firo-chips a:hover,
+.md-typeset .firo-chips a:focus-visible {
+  border-color: var(--firo-accent-line);
+  background-color: var(--firo-accent-soft);
+  color: var(--firo-accent);
+}
+
+/* ------------------------------------------------- contents and chrome */
+
+.md-nav--secondary .md-nav__title {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--firo-text-3);
+  background: transparent;
+}
+
+.md-nav--secondary .md-nav__link {
+  border-left: 2px solid transparent;
+  border-radius: 0;
+}
+
+.md-nav--secondary .md-nav__link--active {
+  border-left-color: var(--firo-accent);
+  color: var(--firo-accent);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--firo-border-2) transparent;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--firo-ruby) 32%, transparent);
+}

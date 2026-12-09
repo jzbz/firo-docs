@@ -1,0 +1,6 @@
+# Zensical build output and privacy cache
+/site/
+/.cache/
+
+# uv virtual environment
+/.venv/

@@ -1,0 +1,227 @@
+[project]
+site_name = "Firo Documentation"
+site_url = "https://docs.firo.one/"
+site_description = "Documentation for Firo users and developers, grounded directly in the Firo source code"
+repo_url = "https://github.com/jzbz/firo-docs"
+repo_name = "jzbz/firo-docs"
+edit_uri = "edit/master/docs/"
+
+# Each top-level entry is a tab (shown as section links in the fixed sidebar).
+nav = [
+  { "Home" = "index.md" },
+  { "User docs" = [
+    "user/index.md",
+    { "Start here" = [
+      "user/start/what-is-firo.md",
+      "user/start/life-of-a-block.md",
+      "user/start/supply-and-issuance.md",
+      "user/start/first-wallet.md",
+      "user/start/get-firo.md",
+    ] },
+    { "Wallets" = [
+      "user/wallets/index.md",
+      "user/wallets/how-wallets-work.md",
+      "user/wallets/back-up-and-restore.md",
+      "user/wallets/firo-core.md",
+      "user/wallets/campfire.md",
+      "user/wallets/electrum-firo.md",
+      "user/wallets/command-line.md",
+      "user/wallets/send-and-receive.md",
+      "user/wallets/troubleshooting.md",
+    ] },
+    { "Privacy and Spark" = [
+      "user/privacy/index.md",
+      "user/privacy/use-spark.md",
+      "user/privacy/spark-names.md",
+      "user/privacy/exchange-addresses.md",
+      "user/privacy/privacy-practices.md",
+    ] },
+    { "Masternodes" = [
+      "user/masternodes/index.md",
+      "user/masternodes/run-a-masternode.md",
+      "user/masternodes/hardware-and-hosting.md",
+    ] },
+    { "Mining" = [
+      "user/mining/index.md",
+      "user/mining/firominer.md",
+    ] },
+    { "Trading and bridges" = [
+      "user/trading/index.md",
+    ] },
+    { "Security" = [
+      "user/security/index.md",
+      "user/security/verify-downloads.md",
+      "user/security/cold-storage.md",
+    ] },
+    { "Run your own node" = [
+      "user/run/index.md",
+      "user/run/upgrades.md",
+    ] },
+    { "Reference and help" = [
+      "user/reference/index.md",
+      "user/reference/faq.md",
+      "user/reference/glossary.md",
+      "user/reference/key-numbers.md",
+      "user/reference/whats-changed.md",
+    ] },
+  ] },
+  { "Developer docs" = [
+    "dev/index.md",
+    { "Start here" = [
+      "dev/start/software-stack.md",
+      "dev/start/firo-for-bitcoin-developers.md",
+    ] },
+    { "Networks and environments" = [
+      "dev/environment/index.md",
+      "dev/environment/build-from-source.md",
+      "dev/environment/regtest.md",
+    ] },
+    { "Protocol for builders" = [
+      "dev/protocol/index.md",
+      "dev/protocol/blocks-and-pow.md",
+      "dev/protocol/transactions-and-scripts.md",
+      "dev/protocol/keys-and-addresses.md",
+      "dev/protocol/spark.md",
+      "dev/protocol/evo-and-llmq.md",
+    ] },
+    { "APIs" = [
+      "dev/api/index.md",
+      "dev/api/first-rpc-call.md",
+      "dev/api/firod-json-rpc.md",
+      "dev/api/rest-and-zmq.md",
+      "dev/api/electrumx-protocol.md",
+    ] },
+    { "Libraries and SDKs" = [
+      "dev/libraries/index.md",
+      "dev/libraries/libsparkmobile.md",
+      "dev/libraries/firo-rs.md",
+    ] },
+    { "Integration guides" = [
+      "dev/integrate/index.md",
+      "dev/integrate/exchange.md",
+      "dev/integrate/wallet-support.md",
+      "dev/integrate/merchants-btcpay.md",
+    ] },
+    { "Run infrastructure" = [
+      "dev/operate/index.md",
+      "dev/operate/production-node.md",
+      "dev/operate/electrumx-server.md",
+      "dev/operate/mining-and-pools.md",
+    ] },
+    { "Reference" = [
+      "dev/reference/index.md",
+      "dev/reference/firod-config.md",
+    ] },
+    { "Contributing" = [
+      "dev/contributing/index.md",
+    ] },
+  ] },
+]
+
+extra_css = [
+  # The display face for headings, fetched at build time and served from this
+  # site by the privacy plugin.
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap",
+  # The semibold weight of the text face, which the theme does not request.
+  "https://fonts.googleapis.com/css2?family=Manrope:wght@600&display=swap",
+  "css/site.css",
+]
+
+[project.theme]
+custom_dir = "overrides"
+language = "en"
+logo = "assets/images/firo.svg"
+favicon = "assets/images/firo.svg"
+font.text = "Manrope"
+font.code = "JetBrains Mono"
+features = [
+  "content.action.edit",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+# The colours are the site's own, in docs/css/site.css.
+[[project.theme.palette]]
+primary = "custom"
+accent = "custom"
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+primary = "custom"
+accent = "custom"
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+primary = "custom"
+accent = "custom"
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+# The Firo Core release these docs describe, shown in the sidebar.
+[project.extra]
+firo_release = "0.14.18.2"
+
+[project.plugins.search]
+
+# Serve fonts, emoji and scripts from this site instead of having every
+# reader's browser fetch them from Google, jsDelivr and unpkg. One request
+# to another host remains: the repository link in the header asks
+# api.github.com for the star and fork counts.
+[project.plugins.privacy]
+assets_include = [
+  "cdn.jsdelivr.net/gh/jdecked/twemoji@*",
+  "fonts.googleapis.com/*",
+  "fonts.gstatic.com/*",
+  "unpkg.com/mermaid@*",
+]
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
