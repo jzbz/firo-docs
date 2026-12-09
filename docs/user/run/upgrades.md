@@ -57,10 +57,10 @@ flowchart TD
 1. Download the new release archive from `https://github.com/firoorg/firo/releases` and [verify its GPG signature and SHA-256 hash](../security/verify-downloads.md).
 2. Stop the running daemon cleanly and wait until the process exits completely (do not use `kill -9`):
 
-    === "Systemd (`firo.service`)"
+    === "Systemd (`firod.service`)"
 
         ```bash
-        sudo systemctl stop firo.service
+        sudo systemctl stop firod
         ```
 
     === "Manual `firod`"
@@ -69,13 +69,13 @@ flowchart TD
         firo-cli stop
         ```
 
-3. Replace `firod`, `firo-cli`, and `firo-tx` (and `firo-qt` on desktops) with the verified binaries from the new release. If installed via `https://firo.one/`, place them in `/usr/local/bin/` with `0755` permissions.
-4. Start the daemon again:
+3. Replace `firod`, `firo-cli`, and `firo-tx` (and `firo-qt` on desktops) with the verified binaries from the new release. If installed via `https://node.firo.one`, rerunning `curl -fsSL https://node.firo.one | sudo bash` verifies the new release by GPG and SHA-256, swaps `/usr/local/bin/` binaries atomically, keeps `/var/lib/firo/firo.conf` untouched, and restarts `firod.service` automatically.
+4. Start the daemon again (when upgrading manually):
 
-    === "Systemd (`firo.service`)"
+    === "Systemd (`firod.service`)"
 
         ```bash
-        sudo systemctl start firo.service
+        sudo systemctl start firod
         ```
 
     === "Manual `firod`"

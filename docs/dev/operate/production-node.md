@@ -25,7 +25,7 @@ Keep configuration in `/etc/firo/firo.conf` (root-owned, group `firo`, mode `064
 
 ## Hardened `systemd` unit
 
-Create `/etc/systemd/system/firod.service` following the production pattern used by `firo.one`—running in the foreground (`-daemon=0`, `Type=simple`) so `systemd` tracks the real PID without PID-file races:
+Create `/etc/systemd/system/firod.service` following the production pattern used by `node.firo.one`—running in the foreground (`-daemon=0 -printtoconsole`, `Type=exec`) so `systemd` tracks the real process directly and captures logs in `journald` without PID-file races:
 
 ```ini
 [Unit]

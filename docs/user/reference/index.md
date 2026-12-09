@@ -51,7 +51,7 @@ Bookmark these URLs directly rather than relying on search engine ads or forward
 | **Telegram (announcements)** | `https://t.me/fironews` | Read-only official announcements for mandatory upgrades, hard forks, and security releases |
 | **Reddit** | `https://www.reddit.com/r/firoproject/` | Long-form community discussion and updates |
 | **X (Twitter)** | `https://twitter.com/firoorg` (`@firoorg`) | Public project announcements and release alerts |
-| **Automated Linux node installer** | `https://firo.one/` | One-command systemd setup script for running `firod` on Linux |
+| **Linux node guide & installer** | `https://firo.one/` · `https://node.firo.one` | One-command GPG-verified systemd installer (`firod.service`) for running `firod` on Linux |
 
 ## Official block explorers
 

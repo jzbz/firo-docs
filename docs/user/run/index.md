@@ -60,36 +60,42 @@ description: Run a Firo full node (firod) using the automated firo.one Linux ins
 
 ## Option 1: One-command automated Linux setup (`firo.one`)
 
-For Linux servers running systemd, Firo provides an automated installer hosted at `https://firo.one/`.
+For Linux servers (`x86_64` or `arm64`) running systemd, the automated installer documented on [firo.one](https://firo.one/) is served at `https://node.firo.one` (source: [jzbz/node.firo.one](https://github.com/jzbz/node.firo.one)).
 
 Inspect the script before executing it so you know exactly what will run on your host:
 
 ```bash
-curl -fsSL https://firo.one/ -o firo-install.sh
+curl -fsSL https://node.firo.one -o firo-install.sh
 less firo-install.sh
 ```
 
-Once reviewed, run the installer with root privileges:
+Once reviewed, run the installer with root privileges (or pipe directly with `curl -fsSL https://node.firo.one | sudo bash`):
 
 ```bash
 sudo bash firo-install.sh
 ```
 
-### What the `firo.one` installer sets up
+The installer verifies the clearsigned `SHA256SUMS` manifest against the embedded `reuben@firo.org` GPG key (`0186 454D 63E8 3D85 EF91  DE4E 1290 A1D0 FA7E E109`) and validates the tarball's SHA-256 hash before extracting or swapping binaries.
+
+### What the `node.firo.one` installer sets up
 
 | Component | Path / Name | Purpose |
 |---|---|---|
-| **Service user** | `firo` | Dedicated unprivileged system account that runs `firod` |
-| **Data directory** | `/var/lib/firo` | Stores `firo.conf`, blockchain data, chainstate, and `.cookie` |
-| **Binaries** | `/usr/local/bin/firod`, `/usr/local/bin/firo-cli` | Installed Firo Core daemon and CLI executables |
-| **Systemd unit** | `firo.service` | Starts `firod` automatically on boot and restarts it on failure |
+| **Service user** | `firo` | Dedicated unprivileged system account (`/usr/sbin/nologin`) that runs `firod` |
+| **Data directory** | `/var/lib/firo` (`0700`) | Stores `firo.conf` (`0600`), blockchain data, chainstate, and `.cookie` |
+| **Binaries** | `/usr/local/bin/firod`, `firo-cli`, `firo-tx` | Installed atomically after GPG and SHA-256 verification |
+| **Systemd unit** | `firod.service` | Hardened `Type=exec` unit running `firod -daemon=0 -printtoconsole` on boot |
+| **Log monitor** | `/usr/local/bin/firo.sh` | Convenience command to follow live `journalctl -u firod -f` logs |
 
-After installation, check service status and synchronization progress:
+After installation, check service status, monitor logs, and verify synchronization progress:
 
 ```bash
-sudo systemctl status firo.service
+sudo systemctl status firod
+firo.sh
 sudo -u firo firo-cli -datadir=/var/lib/firo getblockchaininfo
 ```
+
+Supported environment overrides include `FIRO_VERSION=v0.14.18.2` (pin a release), `FIRO_SKIP_REINSTALL=1` (skip re-downloading when already on the target version), `FIRO_SKIP_SPACE_CHECK=1` (skip the 40 GB disk preflight), and `GITHUB_TOKEN=...` (avoid GitHub API rate limits).
 
 ## Option 2: Manual setup (Linux, macOS, and Windows)
 

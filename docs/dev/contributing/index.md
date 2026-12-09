@@ -24,6 +24,8 @@ Firo's ecosystem spans C++20 consensus code, mobile/desktop wallets, browser Web
 | [`firoorg/btcpayserver-firo-plugin`](https://github.com/firoorg/btcpayserver-firo-plugin) | C# / `.NET 10.0` | BTCPay Server plugin for Spark merchant payments. |
 | [`jzbz/firo-rs`](https://github.com/jzbz/firo-rs) | Rust (Edition 2024, MSRV `1.85`) | 10-crate pure-Rust Firo library suite (`#![forbid(unsafe_code)]`, `no_std + alloc` core crates). |
 | [`jzbz/firo-docs`](https://github.com/jzbz/firo-docs) | Markdown, Zensical (`uv`) | Source for this documentation site (`docs.firo.one`). |
+| [`jzbz/firo.one`](https://github.com/jzbz/firo.one) | HTML, CSS, JavaScript | Landing page and installation guide for running a Linux Firo node (`firo.one`). |
+| [`jzbz/node.firo.one`](https://github.com/jzbz/node.firo.one) | Bash, systemd | Hardened one-command Firo full-node installer with embedded GPG verification (`node.firo.one`). |
 
 ## Build and test commands by stack
 
