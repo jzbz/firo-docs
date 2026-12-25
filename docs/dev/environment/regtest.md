@@ -115,8 +115,9 @@ fcli getblockcount
 Remember that Spark requires at least **2 coins** in the anonymity set and **1 confirmation** before a coin can be spent:
 
 ```bash
-SPARK_A="$(fcli getnewsparkaddress)"
-SPARK_B="$(fcli getnewsparkaddress)"
+# getnewsparkaddress returns a 1-element JSON array (["sr1..."])
+SPARK_A="$(fcli getnewsparkaddress | python3 -c 'import sys,json; print(json.load(sys.stdin)[0])')"
+SPARK_B="$(fcli getnewsparkaddress | python3 -c 'import sys,json; print(json.load(sys.stdin)[0])')"
 echo "SPARK_A=$SPARK_A"
 echo "SPARK_B=$SPARK_B"
 
@@ -155,7 +156,6 @@ echo "NAME_TXID=$NAME_TXID"
 
 # Confirm and query the registered name
 fcli generate 1
-fcli getsparknameaddress "alice-dev"
 fcli getsparknamedata "alice-dev"
 ```
 

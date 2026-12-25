@@ -85,7 +85,7 @@ sequenceDiagram
     E-->>W: "latest groupId"
     W->>E: "spark.getsparkanonymitysetmeta(groupId)"
     E-->>W: "coin count, set hash, sector bounds"
-    W->>E: "spark.getsparkanonymitysetsector(groupId, start, end)"
+    W->>E: "spark.getsparkanonymitysetsector(groupId, latestBlock, start, end)"
     E-->>W: "serialized Spark coins + block heights"
     W->>W: "Trial-decrypt coins with incoming view key (incl. diversifier 9999)"
     W->>E: "spark.getusedcoinstags(startHeight)"
@@ -104,7 +104,7 @@ Key sync details:
 
 Wallets can resolve, register, renew, and transfer human-readable [Spark Names](../../user/privacy/spark-names.md):
 
-- **Resolution**: Query `spark.getsparknamedata(name)` or `spark.getsparknames()` on ElectrumX (or `getsparknamedata` / `dumpSparkNames` on `firod`). Matching is case-insensitive (`1`–`20` characters from `0-9`, `A-Z`, `a-z`, `-`, `.`). Always display the resolved `sm1...` address and expiration height before confirming a payment.
+- **Resolution**: Query `spark.getsparknamedata(name)` or `spark.getsparknames()` on ElectrumX (or `getsparknamedata` / `getsparknames` on `firod`). Matching is case-insensitive (`1`–`20` characters from `0-9`, `A-Z`, `a-z`, `-`, `.`). Always display the resolved `sm1...` address and expiration height before confirming a payment.
 - **Registration & transfer**: Spark Name operations are carried inside `TRANSACTION_SPARK` / `TRANSACTION_SPARK_V2` extra payloads—**never** `TRANSACTION_ALIAS = 10`, which consensus rejects. Since V2.1 (block `1,329,000`), registrations allow up to 15 years (`210,240` blocks/year) with renewal carryover, and the fee output to the Community Fund (`aFA2TbqG9cnhhzX5Yny2pBJRK5EaEqLCH7`) must carry the `OP_SPARKNAMEID` (`0xe1`) tag:
   - `1` char: `1,000 FIRO/year`
   - `2` chars: `100 FIRO/year`

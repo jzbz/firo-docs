@@ -128,7 +128,7 @@ Every shielded Spark output carries a fixed-size **31-byte padded memo field**, 
 
 ## Export and share a Spark view key
 
-A Spark **incoming view key** allows an auditor, accounting tool, or watch-only setup to decrypt and view incoming Spark coins and memos without gaining the ability to spend them.
+A Spark **Full View Key** allows an auditor, accounting tool, or watch-only setup to decrypt and view incoming Spark coins and memos—and detect when they are spent via linking tags—without gaining the ability to spend them.
 
 === "Firo Core Qt"
 
@@ -145,7 +145,7 @@ A Spark **incoming view key** allows an auditor, accounting tool, or watch-only 
     ```
 
 !!! danger "Treat view keys as sensitive financial data"
-    A view key cannot spend funds, but anyone who obtains it can permanently monitor every incoming Spark payment and read every encrypted memo sent to that wallet. Share view keys only with parties authorized to audit incoming transactions, and never paste them into untrusted websites.
+    A Full View Key cannot spend funds, but anyone who obtains it can permanently monitor every incoming Spark payment, read every encrypted memo sent to that wallet, and see when those coins are spent via their linking tags. Share view keys only with parties authorized to audit your full Spark transaction history, and never paste them into untrusted websites.
 
 ## Sign and verify messages with a Spark address
 

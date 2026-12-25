@@ -56,11 +56,12 @@ All seven REST endpoint families registered in `src/rest.cpp`:
 curl -s http://127.0.0.1:28888/rest/chaininfo.json
 
 # 2. Fetch 5 headers starting at genesis (JSON)
-GENESIS=$(curl -s http://127.0.0.1:28888/rest/chaininfo.json | python3 -c 'import sys,json; print(json.load(sys.stdin)["bestblockhash"])')
+GENESIS=$(firo-cli -regtest getblockhash 0)
 curl -s "http://127.0.0.1:28888/rest/headers/5/${GENESIS}.json"
 
-# 3. Fetch a block without expanded transaction JSON
-curl -s "http://127.0.0.1:28888/rest/block/notxdetails/${GENESIS}.json"
+# 3. Fetch the chain-tip block without expanded transaction JSON
+TIP=$(curl -s http://127.0.0.1:28888/rest/chaininfo.json | python3 -c 'import sys,json; print(json.load(sys.stdin)["bestblockhash"])')
+curl -s "http://127.0.0.1:28888/rest/block/notxdetails/${TIP}.json"
 
 # 4. Fetch a raw transaction as hex
 curl -s "http://127.0.0.1:28888/rest/tx/<64-hex-txid>.hex"
@@ -125,7 +126,9 @@ ENDPOINT = "tcp://127.0.0.1:28332"
 
 ctx = zmq.Context()
 sock = ctx.socket(zmq.SUB)
-sock.setsockopt(zmq.RCVHWM, 0)
+# Keep a bounded receive queue so a stalled consumer cannot grow without limit;
+# dropped frames are detected below via seq gaps and recovered via JSON-RPC.
+sock.setsockopt(zmq.RCVHWM, 1000)
 sock.connect(ENDPOINT)
 
 for topic in (b"hashblock", b"hashtx", b"rawblock", b"rawtx"):

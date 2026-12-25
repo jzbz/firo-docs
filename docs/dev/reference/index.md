@@ -59,7 +59,7 @@ Mainnet DNS seeds (`*.firo.org`): `amsterdam`, `australia`, `chicago`, `london`,
 | `firod` (`-listenonion=1`) | External Tor control port | `127.0.0.1:9051` | Loopback only |
 | `electrumx-firo` | Electrum TCP / SSL / WSS | `50001` / `50002` / `50004` | Public (for wallet clients) |
 | `electrumx-firo` | Admin RPC (`electrumx_rpc`) | `127.0.0.1:8000` | Loopback only |
-| `firominer` | Local HTTP API (if `--api-port` set) | Disabled by default | Loopback / LAN only |
+| `firominer` | Local HTTP status & TCP JSON-RPC API (if `--api-bind` / `--api-port` set) | Disabled by default | Loopback only (`--api-bind 127.0.0.1:...` recommended) |
 
 ## Data directories and key files by program
 

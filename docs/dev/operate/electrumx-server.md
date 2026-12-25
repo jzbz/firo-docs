@@ -155,8 +155,9 @@ WantedBy=multi-user.target
 /opt/electrumx-firo/.venv/bin/electrumx_rpc sessions
 /opt/electrumx-firo/.venv/bin/electrumx_rpc peers
 
-# Switch to a backup firod daemon without restarting ElectrumX
-/opt/electrumx-firo/.venv/bin/electrumx_rpc daemon_url "http://user:pass@10.0.0.12:8888/"
+# Switch to a backup firod daemon reachable via loopback or an encrypted tunnel
+# (Note: electrumx_rpc takes daemon_url on argv, so avoid shared shells and clear history)
+/opt/electrumx-firo/.venv/bin/electrumx_rpc daemon_url "http://user:pass@127.0.0.1:8889/"
 
 # Graceful shutdown
 /opt/electrumx-firo/.venv/bin/electrumx_rpc stop

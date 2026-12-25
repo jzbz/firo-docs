@@ -105,7 +105,7 @@ Enabled by default on all non-masternode nodes (`-dandelion=1`; forced to `0` wh
 ## Next steps
 
 - [Review all 4 networks and LLMQ activation heights](../environment/index.md).
-- [Inspect `firod` RPC methods for `protx`, `quorum`, and `getchainlock`](../api/firod-json-rpc.md).
+- [Inspect `firod` RPC methods for `protx`, `quorum`, and ChainLock status fields](../api/firod-json-rpc.md).
 - [Use ChainLocks and InstantSend in exchange integrations](../integrate/exchange.md) and [BTCPay Server](../integrate/merchants-btcpay.md).
 - [Run a production node or masternode](../operate/production-node.md).
 

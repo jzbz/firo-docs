@@ -243,7 +243,7 @@ These RPCs back ElectrumX-Firo and mobile Spark clients. Sector and tag-txhash e
 | `automintspark` | Mint all spendable transparent wallet UTXOs into Spark coins. |
 | `dumpsparkviewkey` | Export the wallet's serialized Spark Full View Key. |
 | `getallsparkaddresses` | List all generated wallet Spark addresses with their integer `diversifier`. |
-| `getnewsparkaddress` | Derive and return a new Spark receiving address (`sm1...` mainnet). |
+| `getnewsparkaddress` | Derive and return a new Spark receiving address (`sm1...` mainnet) as a 1-element JSON array (`["sm1..."]`). |
 | `getsparkaddressbalance` | Return Spark balance for a specific Spark address (note: keys in `v0.14.18.2` contain trailing `": "`, e.g. `"availableBalance: "`). |
 | `getsparkbalance` | Return `{availableBalance, unconfirmedBalance, fullBalance}` in **integer satoshis**. |
 | `getsparkcoinaddr` | Look up the wallet Spark address associated with a coin. |

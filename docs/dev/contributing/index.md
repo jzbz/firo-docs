@@ -40,7 +40,7 @@ cmake -B build --toolchain "depends/$(depends/config.guess)/toolchain.cmake"
 cmake --build build -j$(nproc)
 
 # Run C++ unit tests
-./build/src/test/test_firo
+./build/bin/test_firo
 
 # Run Python RPC functional tests (regtest)
 python3 qa/pull-tester/rpc-tests.py
@@ -131,14 +131,14 @@ uv sync --locked
 uv run zensical serve
 
 # Run the exact strict build check enforced by CI (fails on any broken link)
-uv run zensical build --strict
+uv run --locked zensical build --strict
 ```
 
 Documentation standards:
 
 - **Verify every claim against source code**: Cite exact software versions, flags, RPC names, and activation heights from the tagged repositories rather than relying on outdated blog posts or wikis.
 - **Include frontmatter**: Every Markdown page under `docs/` must include YAML frontmatter with a concise `description`.
-- **Check links strictly**: Always run `uv run zensical build --strict` before opening a pull request so zero broken internal links or missing nav entries reach CI.
+- **Check links strictly**: Always run `uv run --locked zensical build --strict` before opening a pull request so zero broken internal links or missing nav entries reach CI.
 - **No environment leaks**: Never include personal paths, private IP addresses, or credentials in examples.
 
 ## Community channels

@@ -26,8 +26,8 @@ uv run zensical serve
 ```
 
 `zensical serve` previews the site at <http://localhost:8000/> and rebuilds
-it when a file changes. `uv run zensical build --strict` writes the site to
-`site/` and fails on a broken internal link, which is what CI runs.
+it when a file changes. `uv run --locked zensical build --strict` writes the
+site to `site/` and fails on a broken internal link, which is what CI runs.
 
 The Zensical version is fixed by `uv.lock`. To move to a newer one:
 

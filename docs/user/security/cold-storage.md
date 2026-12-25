@@ -111,7 +111,7 @@ Key facts about `dumpsparkviewkey`:
 
 Running a Firo masternode requires locking exactly `1,000 FIRO` in a single transparent UTXO (`15` confirmations on mainnet), but **the collateral private key must never reside on the masternode server (VPS)**.
 
-Firo's deterministic masternode model (`DIP0003`) splits responsibilities across four distinct roles:
+Firo's deterministic masternode model (`DIP0003`) splits responsibilities across five distinct roles:
 
 | Role | Key type | Where the key belongs |
 |---|---|---|

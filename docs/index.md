@@ -1,4 +1,5 @@
 ---
+description: Documentation for Firo users and developers, grounded directly in the Firo source code.
 hide:
   - toc
 ---

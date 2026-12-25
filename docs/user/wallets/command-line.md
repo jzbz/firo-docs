@@ -24,11 +24,11 @@ Check sync progress and node health:
 firo-cli getblockchaininfo
 ```
 
-Wait until `"blocks"` matches `"headers"` and `"initialblockdownload"` is `false` before checking final balances or sending transactions.
+Wait until `"blocks"` matches `"headers"` and `"verificationprogress"` is near `1` before checking final balances or sending transactions.
 
 ### Automatic `.cookie` authentication
 
-When you do not set `rpcuser`/`rpcpassword` or `rpcauth` in `firo.conf`, `firod` automatically creates a random per-session credentials file at `~/.firo/.cookie` (format `__cookie__:<64-hex>`) with owner-only permissions. `firo-cli` running as the same local user reads `.cookie` automatically—no static password needed.
+Whenever `rpcpassword` is not set in `firo.conf` (even if `rpcauth` entries are configured), `firod` automatically creates a random per-session credentials file at `~/.firo/.cookie` (format `__cookie__:<64-hex>`) with owner-only permissions. `firo-cli` running as the same local user reads `.cookie` automatically—no static password needed.
 
 !!! warning "Localhost plain HTTP only"
     `firod`'s JSON-RPC server speaks **plain HTTP only** (passing `-rpcssl` causes `firod` to fail at startup) and serves a single `"/"` endpoint. Keep `rpcbind=127.0.0.1` and never expose port `8888` directly to the internet; use an SSH tunnel if you must administer a remote node.
@@ -43,34 +43,27 @@ firo-cli stop
 
 ## Encrypting and unlocking the wallet
 
-Before receiving real FIRO, encrypt the wallet:
+Before receiving real FIRO, encrypt the wallet using `-stdin` so the passphrase is never recorded in shell history or process listings:
 
 ```bash
-firo-cli encryptwallet "your-strong-passphrase"
+firo-cli -stdin encryptwallet
 ```
 
-`firod` automatically shuts down after encrypting `wallet.dat`. Start it again with `firod -daemon`.
+Type your passphrase, press Enter, then press `Ctrl+D`. `firod` automatically shuts down after encrypting `wallet.dat`. Start it again with `firod -daemon`.
 
 Whenever you need to send, mint, export keys, or consolidate outputs, unlock the wallet temporarily (for example, for `120` seconds):
 
 ```bash
-firo-cli walletpassphrase "your-strong-passphrase" 120
+firo-cli -stdin walletpassphrase
 ```
+
+Type your passphrase on the first line, `120` on the second line, then press `Ctrl+D`. (`firo-cli -stdin` appends each stdin line after any command-line arguments, so both the passphrase and the timeout must come from stdin in order.)
 
 Lock the wallet immediately when finished rather than waiting for the timeout:
 
 ```bash
 firo-cli walletlock
 ```
-
-!!! tip "Keep passphrases out of shell history"
-    Use `firo-cli -stdin walletpassphrase` (or prefix commands with a leading space if `HISTCONTROL=ignorespace` is set in bash) so your wallet passphrase is not saved to `~/.bash_history`. For example:
-
-    ```bash
-    firo-cli -stdin walletpassphrase 120
-    ```
-
-    Type the passphrase on stdin, press Enter, then press `Ctrl+D`.
 
 ## Transparent wallet commands
 
@@ -154,10 +147,10 @@ Send privately to a Spark address (with optional encrypted memo, up to `31` byte
 
 ```bash
 # Private Spark-to-Spark transfer with memo
-firo-cli spendspark '{"sm1RecipientAddress...":{"amount":1.25,"memo":"invoice 42","subtractfee":false}}'
+firo-cli spendspark '{"sm1RecipientAddress...":{"amount":1.25,"memo":"invoice 42","subtractFee":false}}'
 
 # Unshield Spark to your own transparent address (for example, before depositing to an EXX... exchange address)
-firo-cli spendspark '{"aYourTransparentAddress...":{"amount":5.0,"subtractfee":false}}'
+firo-cli spendspark '{"aYourTransparentAddress...":{"amount":5.0,"subtractFee":false}}'
 ```
 
 Remember: `spendspark` **cannot** send directly to an `EXX...` Exchange address. Unshield to your own `a...` address first, wait for `1` confirmation, and then use `sendtoaddress` to pay the `EXX...` address.

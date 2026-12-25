@@ -92,15 +92,13 @@ Firo supports trustless **operator fee splitting** at the protocol level. An own
 
 1. **Set `operatorReward` at registration:** When running `protx register`, `protx register_fund`, or `protx register_prepare`, set `operatorReward` to a percentage between **`0`** and **`100`** (up to two decimal places, e.g. `10` for a 10% operator fee).
 2. **Share only the BLS public key:** The hosting operator generates the BLS key pair (`bls generate`), keeps `secret` on their server, and sends only `public` (`operatorPubKey`) and the server `ipAndPort` to the owner.
-3. **Operator sets their own payout address:** After registration confirms, the operator runs `protx update_service` with their `operatorPayoutAddress`:
+3. **Operator sets their own payout address:** After registration confirms, the operator runs `protx update_service` with `-stdin` so the BLS secret stays out of shell history and process listings:
 
 ```bash
-firo-cli protx update_service \
-  "<proTxHash>" \
-  "203.0.113.10:8168" \
-  "<operatorBlsSecret>" \
-  "<operatorPayoutAddress>"
+firo-cli -stdin protx update_service "<proTxHash>" "203.0.113.10:8168"
 ```
+
+Enter `<operatorBlsSecret>` on the first line and `<operatorPayoutAddress>` on the second line, then press `Ctrl+D`.
 
 Every time the masternode wins a block reward, consensus automatically splits the 70% masternode reward between the owner's `payoutAddress` and the operator's `operatorPayoutAddress` according to `operatorReward`.
 
@@ -125,14 +123,13 @@ firo-cli protx update_registrar \
 
 ## Revoke an operator key (`protx revoke`)
 
-If an operator's server is compromised or an operator stops hosting a masternode, the **operator** can immediately disable the compromised BLS key on-chain using `protx revoke` (`ProUpRevTx`):
+If an operator's server is compromised or an operator stops hosting a masternode, the **operator** can immediately disable the compromised BLS key on-chain using `protx revoke` (`ProUpRevTx`), passing the BLS secret and reason code via `-stdin`:
 
 ```bash
-firo-cli protx revoke \
-  "<proTxHash>" \
-  "<operatorBlsSecret>" \
-  1
+firo-cli -stdin protx revoke "<proTxHash>"
 ```
+
+Enter `<operatorBlsSecret>` on the first line and the reason code (for example, `1`) on the second line, then press `Ctrl+D`.
 
 Standard revocation `reason` codes:
 

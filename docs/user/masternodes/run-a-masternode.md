@@ -86,7 +86,7 @@ firod
 firo-cli getblockchaininfo
 ```
 
-Wait until `blocks` matches `headers` and `initialblockdownload` is `false` before proceeding to registration.
+Wait until `blocks` matches `headers` and `verificationprogress` is near `1` before proceeding to registration.
 
 ## Step 4 — Prepare collateral and addresses on the controller wallet
 
@@ -192,24 +192,20 @@ If your server went offline, lost sync, or had port `8168` blocked long enough t
 To revive the masternode:
 
 1. **Fix the server first:** Verify `firod` is running, fully synced (`getblockchaininfo`), listening publicly on port `8168`, and configured with the matching `znodeblsprivkey`.
-2. **Submit `protx update_service`:** From a synced wallet holding a small transparent balance for the transaction fee (the controller wallet or any fee-funding wallet—collateral does **not** need to be in that wallet), run:
+2. **Submit `protx update_service`:** From a synced wallet holding a small transparent balance for the transaction fee (the controller wallet or any fee-funding wallet—collateral does **not** need to be in that wallet), pass the BLS operator secret via `-stdin` so it stays out of shell history and process listings:
 
 ```bash
-firo-cli protx update_service \
-  "<proTxHash>" \
-  "203.0.113.10:8168" \
-  "3a9f...64_hex_chars_operator_secret..."
+firo-cli -stdin protx update_service "<proTxHash>" "203.0.113.10:8168"
 ```
 
-Optional fourth and fifth arguments let you set an `operatorPayoutAddress` (when `operatorReward > 0`) and a specific `feeSourceAddress`:
+Type `<operatorBlsSecret>` on stdin, press Enter, then press `Ctrl+D`.
 
-```bash
-firo-cli protx update_service \
-  "<proTxHash>" \
-  "203.0.113.10:8168" \
-  "3a9f...64_hex_chars_operator_secret..." \
-  "a...operator_payout_address..." \
-  "a...fee_source_address..."
+To also set the optional fourth and fifth arguments—`operatorPayoutAddress` (when `operatorReward > 0`) and a specific `feeSourceAddress`—enter each on its own stdin line after the operator secret before pressing `Ctrl+D`:
+
+```text
+3a9f...64_hex_chars_operator_secret...
+a...operator_payout_address...
+a...fee_source_address...
 ```
 
 Once the `ProUpServTx` confirms on-chain, `PoSeBanHeight` resets to `-1`, `PoSePenalty` resets to `0`, and `evoznode status` returns to `READY`.

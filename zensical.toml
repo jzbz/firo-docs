@@ -184,13 +184,12 @@ firo_release = "0.14.18.2"
 
 [project.plugins.search]
 
-# Serve fonts, emoji and scripts from this site instead of having every
-# reader's browser fetch them from Google, jsDelivr and unpkg. One request
-# to another host remains: the repository link in the header asks
-# api.github.com for the star and fork counts.
+# Serve fonts and scripts from this site instead of having every reader's
+# browser fetch them from Google and unpkg. One request to another host
+# remains: the repository link in the header asks api.github.com for the star
+# and fork counts.
 [project.plugins.privacy]
 assets_include = [
-  "cdn.jsdelivr.net/gh/jdecked/twemoji@*",
   "fonts.googleapis.com/*",
   "fonts.gstatic.com/*",
   "unpkg.com/mermaid@*",

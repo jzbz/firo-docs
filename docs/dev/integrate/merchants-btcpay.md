@@ -60,8 +60,8 @@ rpcport=8888
 rpcauth=btcpay:<salt>$<hmac_sha256_hash>
 
 # Real-time block and wallet callbacks into BTCPay Server
-blocknotify=curl -fsS "http://127.0.0.1:23000/FiroLikeDaemonCallback/block?hash=%s&cryptoCode=FIRO"
-walletnotify=curl -fsS "http://127.0.0.1:23000/FiroLikeDaemonCallback/tx?hash=%s&cryptoCode=FIRO"
+blocknotify=curl -fsS --connect-timeout 5 --max-time 15 "http://127.0.0.1:23000/FiroLikeDaemonCallback/block?hash=%s&cryptoCode=FIRO"
+walletnotify=curl -fsS --connect-timeout 5 --max-time 15 "http://127.0.0.1:23000/FiroLikeDaemonCallback/tx?hash=%s&cryptoCode=FIRO"
 ```
 
 !!! tip "Quote the callback URL"

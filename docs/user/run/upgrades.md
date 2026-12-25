@@ -69,7 +69,15 @@ flowchart TD
         firo-cli stop
         ```
 
-3. Replace `firod`, `firo-cli`, and `firo-tx` (and `firo-qt` on desktops) with the verified binaries from the new release. If installed via `https://node.firo.one`, rerunning `curl -fsSL https://node.firo.one | sudo bash` verifies the new release by GPG and SHA-256, swaps `/usr/local/bin/` binaries atomically, keeps `/var/lib/firo/firo.conf` untouched, and restarts `firod.service` automatically.
+3. Replace `firod`, `firo-cli`, and `firo-tx` (and `firo-qt` on desktops) with the verified binaries from the new release. If installed via `https://node.firo.one`, download and inspect the installer before running it with `sudo` (matching [Option 1](index.md#option-1-one-command-automated-linux-setup-firoone)):
+
+    ```bash
+    curl -fsSL https://node.firo.one -o firo-install.sh
+    less firo-install.sh
+    sudo bash firo-install.sh
+    ```
+
+    Once you trust and run the installer script, it verifies the Firo Core release archive by GPG and SHA-256, swaps `/usr/local/bin/` binaries atomically, keeps `/var/lib/firo/firo.conf` untouched, and restarts `firod.service` automatically.
 4. Start the daemon again (when upgrading manually):
 
     === "Systemd (`firod.service`)"

@@ -114,7 +114,7 @@ digest = SHA256d(prefix || CompactSize(len(msg)) || msg)
 ```
 
 - **Transparent ECDSA (`signmessage` / `verifymessage`):** Signs `digest` with compact recoverable secp256k1 ECDSA (`65` bytes, Base64-encoded), recovering the compressed/uncompressed public key and matching its P2PKH hash.
-- **Spark ownership proofs (`signsparkmessage` / `verifysparkmessage`, and Spark Names `addressOwnershipProof`):** Uses a Chaum-style / Schnorr ownership transcript (`OWNERSHIP_V1`) binding the same `"Zcoin Signed Message:\n"` message domain to prove knowledge of the spend secret corresponding to a diversified Spark address `(d, Q1, Q2)` without revealing the spend key.
+- **Spark ownership proofs (`signmessagewithsparkaddress` / `verifymessagewithsparkaddress`, and Spark Names `addressOwnershipProof`):** Uses a Chaum-style / Schnorr ownership transcript (`OWNERSHIP_V1`) binding the same `"Zcoin Signed Message:\n"` message domain to prove knowledge of the spend secret corresponding to a diversified Spark address `(d, Q1, Q2)` without revealing the spend key.
 
 ## Next steps
 

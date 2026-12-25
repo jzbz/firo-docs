@@ -62,7 +62,7 @@ HD wallets such as Campfire, Campfire PWA, Electrum-FIRO, and modern Firo Core w
 
 Firo Core stores keys and Spark metadata in `wallet.dat` inside the data directory (`~/.firo` on Linux, `~/Library/Application Support/firo` on macOS, `%APPDATA%\firo` on Windows). By default, a newly created `wallet.dat` is unencrypted.
 
-1. Encrypt the wallet immediately in Firo-Qt via **Settings → Encrypt Wallet**, or via `firo-cli encryptwallet "<passphrase>"`.
+1. Encrypt the wallet immediately in Firo-Qt via **Settings → Encrypt Wallet**, or via `firo-cli -stdin encryptwallet` (type the passphrase, press Enter, then `Ctrl+D`, keeping it out of shell history).
 2. Use a long, unique passphrase that is not reused on any website or device login.
 3. After encryption, Firo Core restarts; take a fresh backup of `wallet.dat` immediately after encrypting so that older unencrypted copies are replaced and securely wiped.
 

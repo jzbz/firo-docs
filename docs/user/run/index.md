@@ -163,21 +163,6 @@ firod
 firo-cli getblockchaininfo
 ```
 
-### Running with Docker
-
-Official headless images are published on Docker Hub (`firoorg/firod`):
-
-```bash
-mkdir -p "${HOME}/.firo"
-docker pull firoorg/firod
-docker run -d --name firod \
-  -p 8168:8168 \
-  -v "${HOME}/.firo:/home/firod/.firo" \
-  firoorg/firod
-```
-
-Interact with the containerized node using `docker exec firod firo-cli getblockchaininfo`.
-
 ## Networking: open P2P port `8168`, never RPC port `8888`
 
 Firo mainnet uses two distinct default TCP ports:

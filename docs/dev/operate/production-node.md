@@ -36,8 +36,8 @@ Wants=network-online.target
 [Service]
 User=firo
 Group=firo
-Type=simple
-ExecStart=/usr/local/bin/firod -daemon=0 -conf=/etc/firo/firo.conf -datadir=/var/lib/firo -pid=/run/firod/firod.pid
+Type=exec
+ExecStart=/usr/local/bin/firod -daemon=0 -printtoconsole -conf=/etc/firo/firo.conf -datadir=/var/lib/firo -pid=/run/firod/firod.pid
 ExecStop=/usr/local/bin/firo-cli -conf=/etc/firo/firo.conf -datadir=/var/lib/firo stop
 RuntimeDirectory=firod
 RuntimeDirectoryMode=0750
@@ -106,7 +106,7 @@ logtimestamps=1
 
 ### RPC authentication: `rpcauth` vs `.cookie`
 
-- **Same-host CLI and local daemons**: When neither `rpcuser` nor `rpcauth` is set, `firod` automatically creates a random `.cookie` file (`__cookie__:<64-hex>`) in the network data directory with mode `0600` (deleted on clean exit). Local `firo-cli` reads it automatically.
+- **Same-host CLI and local daemons**: Whenever `rpcpassword` is not set (even when `rpcauth` lines are configured), `firod` automatically creates a random `.cookie` file (`__cookie__:<64-hex>`) in the network data directory with mode `0600` (deleted on clean exit). Local `firo-cli` (including `ExecStop` above) reads it automatically.
 - **External services (ElectrumX, BTCPay, exchange worker)**: Use `rpcauth=<user>:<salt>$<hash>` (generated with `share/rpcuser/rpcuser.py` from the Firo source tree) so the plaintext password never sits in `firo.conf`. Multiple `rpcauth=` lines are supported for per-service credentials.
 - **Transport security**: `firod` serves JSON-RPC over **plain HTTP only** (`-rpcssl` fails at startup with `"SSL mode for RPC (-rpcssl) is no longer supported."`). Never bind `rpcbind` to a public interface; for remote clients, tunnel over WireGuard, Tailscale, or SSH local port forwarding (`ssh -L 8888:127.0.0.1:8888 ...`).
 

@@ -41,7 +41,7 @@ In addition to your 24-word seed, backing up `wallet.dat` preserves address-book
 Before copying `wallet.dat` anywhere, encrypt it so an unencrypted copy never lands on backup media:
 
 - **GUI (`firo-qt`)**: Go to **Settings > Encrypt Wallet...** and choose a strong passphrase you will not forget. Firo Core restarts to finish encryption.
-- **CLI (`firo-cli`)**: Run `firo-cli encryptwallet "<passphrase>"`, then restart `firod`.
+- **CLI (`firo-cli`)**: Run `firo-cli -stdin encryptwallet` (enter the passphrase, then `Ctrl+D`, so it stays out of shell history), then restart `firod`.
 
 ### Create a clean backup
 

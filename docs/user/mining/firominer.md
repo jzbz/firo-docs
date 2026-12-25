@@ -124,7 +124,10 @@ Solo mining connects `firominer` directly to a synchronized local `firod` node o
 Firominer rejects `getblocktemplate` responses whose advertised epoch disagrees with `--firopow-network`.
 
 !!! note "Optional solo coinbase tag"
-    `--coinbase-message "<text>"` (up to 80 UTF-8 bytes) embeds a custom tag in solo-mined blocks, but only works against a `firod` node built with the companion patch bundled in `share/firominer/patches/`. Leave it unset when mining against stock `firod`.
+    `--coinbase-message "<text>"` (up to 80 UTF-8 bytes) embeds a custom tag in solo-mined blocks and works natively with stock `firod` `v0.14.18.2`. The companion patch bundled in `share/firominer/patches/` is only needed when solo-mining against older pre-`0.14.18.2` daemons.
+
+!!! note "Credentials on the command line"
+    Firominer accepts RPC credentials in `-P` and the API secret in `--api-password` only as command-line arguments, which are visible in shell history and local process listings (`ps`). Use dedicated low-privilege RPC credentials and restrict local host access on shared machines.
 
 ## Benchmark and local simulation (`-M` / `-Z`)
 

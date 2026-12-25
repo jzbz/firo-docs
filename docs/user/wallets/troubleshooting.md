@@ -143,7 +143,7 @@ See [Exchange addresses](../privacy/exchange-addresses.md).
 
 ## Missing funds after restoring a wallet
 
-Check these five causes in order:
+Check these six causes in order:
 
 1. **Wrong wallet app for Spark funds**: **Electrum-FIRO** (`4.1.5.8`) and **FiroDEX** (`0.9.7+0`) are **transparent-only** and cannot see Spark balances. Restore your 24-word BIP39 seed in **Campfire** (`2.7.5`) or **Firo Core** (`0.14.18.2`) to access Spark coins.
 2. **`-wcdate` set too late in Firo Core**: If you restored using `-wcdate=YYYY-MM-DD` with a date *after* your earliest deposits, Firo Core skipped scanning those earlier blocks. Restart with `-rescan` (or an earlier `-wcdate`) to scan further back.

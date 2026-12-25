@@ -9,9 +9,9 @@
 {% block htmltitle %}
   {% if page and page.url != "" and (page.title or (page.meta and page.meta.title)) %}
     {% set name = page.meta.title if page.meta and page.meta.title else page.title | striptags %}
-    <title>{{ config.site_name }} - {{ name }}</title>
+    <title>{{ config.site_name | e }} - {{ name | e }}</title>
   {% else %}
-    <title>{{ config.site_name }}</title>
+    <title>{{ config.site_name | e }}</title>
   {% endif %}
 {% endblock %}
 
@@ -31,9 +31,9 @@
   <meta name="theme-color" content="#0a0709" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f8f5f5" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{{ config.site_name }}">
-  <meta property="og:title" content="{{ og_title }}">
-  <meta property="og:description" content="{{ og_description }}">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:title" content="{{ og_title | e }}">
+  <meta property="og:description" content="{{ og_description | e }}">
   {% if page and page.canonical_url %}
     <meta property="og:url" content="{{ page.canonical_url }}">
   {% endif %}
@@ -42,8 +42,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Firo Docs: guides for Firo users and builders">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ og_title }}">
-  <meta name="twitter:description" content="{{ og_description }}">
+  <meta name="twitter:title" content="{{ og_title | e }}">
+  <meta name="twitter:description" content="{{ og_description | e }}">
   <meta name="twitter:image" content="{{ og_image }}">
   <meta name="twitter:image:alt" content="Firo Docs: guides for Firo users and builders">
 {% endblock %}

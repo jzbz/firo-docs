@@ -47,6 +47,8 @@ firominer -G \
   -r TYourTestnetTransparentAddress...
 ```
 
+(Because `-P` embeds the RPC password in argv, it is visible to local process listings and shell history—use a dedicated `rpcauth` credential on loopback.)
+
 ### Custom `coinbase_message` (`v0.14.18.2`)
 
 Firo Core `v0.14.18.2` adds an optional `"coinbase_message"` parameter to `getblocktemplate` (exposed in `firominer` `v1.6.0` as `--coinbase-message <text>`):
@@ -107,7 +109,7 @@ Pool share verifiers (Ethash/ProgPoW C/C++/Rust/Go libraries) must match Firo's 
 | Coinbase maturity | `100` blocks (`~4.17` hours) |
 
 !!! danger "Verify epoch 650 DAG clamping in pool share validators"
-    Starting at epoch `926` (`height >= 926 * 1300`), Firo clamps DAG memory growth to epoch `650` (`ethash_clamp_memory_usage(926, 650)`). Ensure both pool share-validation daemons and miner binaries include this clamp so share verification matches `firod` and 8 GB GPUs remain supported indefinitely.
+    Starting at epoch `927` (`epoch > nMaxPPEpoch`, i.e., `height >= 927 * 1300 = 1,205,100`), Firo clamps DAG memory growth to epoch `650` (`ethash_clamp_memory_usage(926, 650)`). Ensure both pool share-validation daemons and miner binaries include this clamp so share verification matches `firod` and 8 GB GPUs remain supported indefinitely.
 
 ### 4. Stratum compatibility with Firominer `v1.6.0`
 

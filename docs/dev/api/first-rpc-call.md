@@ -197,7 +197,7 @@ To mine to a specific address instead of the node wallet, use `generatetoaddress
 
 ## 6. Encrypt and unlock the wallet (optional)
 
-On a real node, private wallet operations (`mintspark`, `spendspark`, `sendtoaddress`, `signmessagewithsparkaddress`, `protx register`) require an unlocked wallet when encryption is enabled.
+On a real node, private wallet operations (`mintspark`, `spendspark`, `sendtoaddress`, `signmessagewithsparkaddress`, `protx register`) require an unlocked wallet when encryption is enabled. On mainnet, pass the passphrase over stdin (`firo-cli -stdin encryptwallet` / `firo-cli -stdin walletpassphrase`) rather than as a command-line argument so it stays out of shell history and process listings.
 
 1. Encrypt the wallet (this stops `firod`; restart it afterward):
 
@@ -230,10 +230,10 @@ With 101 blocks mined and a positive transparent balance, exercise Firo's Spark 
     COOKIE=$(cat /tmp/firo-regtest/regtest/.cookie)
     RPC="http://127.0.0.1:28888/"
 
-    # 1. Create a regtest Spark address (sr1...)
+    # 1. Create a regtest Spark address (sr1...; firod returns a 1-element JSON array)
     SPARK_ADDR=$(curl -s --user "$COOKIE" -H 'content-type: application/json' \
       -d '{"jsonrpc":"1.0","id":"1","method":"getnewsparkaddress","params":[]}' \
-      "$RPC" | python3 -c 'import sys,json; print(json.load(sys.stdin)["result"])')
+      "$RPC" | python3 -c 'import sys,json; print(json.load(sys.stdin)["result"][0])')
     echo "Spark address: $SPARK_ADDR"
 
     # 2. Mint 5 FIRO into the Spark address with a memo
@@ -274,7 +274,7 @@ With 101 blocks mined and a positive transparent balance, exercise Firo's Spark 
             raise RuntimeError(f"{method} failed: {body['error']}")
         return body["result"]
 
-    spark_addr = rpc("getnewsparkaddress")
+    spark_addr = rpc("getnewsparkaddress")[0]
     mint_txids = rpc("mintspark", [{spark_addr: {"amount": 5, "memo": "regtest demo"}}])
     rpc("generate", [1])
     balance = rpc("getsparkbalance")
@@ -305,7 +305,7 @@ With 101 blocks mined and a positive transparent balance, exercise Firo's Spark 
       return body.result;
     }
 
-    const sparkAddr = await rpc("getnewsparkaddress");
+    const [sparkAddr] = await rpc("getnewsparkaddress");
     const mintTxids = await rpc("mintspark", [
       { [sparkAddr]: { amount: 5, memo: "regtest demo" } },
     ]);

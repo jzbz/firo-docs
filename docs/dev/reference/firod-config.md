@@ -192,6 +192,9 @@ Every command-line option (`-option=value`) can also be placed in `firo.conf` wi
 | `-fallbackfee=<amt>` | `0.0002` FIRO/kB | Fallback fee rate when fee estimation lacks data. |
 | `-txconfirmtarget=<n>` | `6` | Target confirmation blocks for dynamic wallet fee estimation. |
 | `-spendzeroconfchange` | `1` | Allow spending unconfirmed wallet change outputs. |
+
+!!! warning "Do not pass seeds or secrets as command-line arguments"
+    Passing `-mnemonic`, `-mnemonicpassphrase`, `-hdseed`, `-rpcpassword`, or `-znodeblsprivkey` on the command line exposes them to shell history and local process listings (`ps` / `/proc/<pid>/cmdline`). Prefer restoring seeds interactively in `firo-qt` or using a temporary `0600` `firo.conf` entry removed immediately after wallet creation, and use `rpcauth` or `.cookie` instead of `-rpcpassword`.
 | `-walletrbf` | `0` | Opt outgoing wallet transactions into BIP125 RBF. |
 | `-walletbroadcast` | `1` | Broadcast created wallet transactions to the P2P network. |
 | `-walletnotify=<cmd>` | *(none)* | Execute command on wallet tx change (`%s` -> txid, `%t` -> `'spark'` or `'regular'`). |

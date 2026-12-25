@@ -72,7 +72,7 @@ Spark addresses and transparent addresses behave very differently when reused:
 
 ## Protect view keys and wallet backups
 
-- **View keys expose incoming history permanently:** A Spark incoming view key exported via `dumpsparkviewkey` or **File → Export View Key...** cannot spend funds, but it decrypts every past and future incoming Spark coin and memo for that wallet. Share it only when genuinely required for auditing or accounting.
+- **View keys expose full Spark history permanently:** `dumpsparkviewkey` (and **File → Export View Key...**) exports the wallet's Spark **Full View Key**. It cannot spend funds, but it decrypts every past and future incoming Spark coin and memo *and* reveals when those coins are spent via linking tags. Share it only when genuinely required for auditing or accounting.
 - **Encrypt wallet files and backups:** Encrypt `wallet.dat` in Firo Core with a strong passphrase, and store mnemonic seed phrases offline rather than in cloud notes, screenshots, or chat messages. See [Back up and restore](../wallets/back-up-and-restore.md).
 - **Keep private memos minimal:** Spark memos are encrypted to the recipient, so the public chain cannot read them—but they remain stored in both the sender's and recipient's wallet databases and are readable by anyone with the recipient's view key. Do not put unnecessary personally identifying information in memos.
 
